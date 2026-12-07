@@ -1,0 +1,24 @@
+name: CI Quality Gate
+
+# Trigger this pipeline whenever a Pull Request targets the main branch
+on:
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  run-tests:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Download your code onto the GitHub runner
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2. Set up Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # 3. Run the test suite (If this fails, the gate blocks!)
+      - name: Run Unit Tests
+        run: python -m unittest test_calculator.py
